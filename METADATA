@@ -1,222 +1,253 @@
 Metadata-Version: 2.4
-Name: streamlit
-Version: 1.65.0
-Summary: A faster way to build and share data apps
-Author-email: Snowflake Inc <hello@streamlit.io>
-License-Expression: Apache-2.0
-Project-URL: Homepage, https://streamlit.io
-Project-URL: Documentation, https://docs.streamlit.io/
-Project-URL: Source Code, https://github.com/streamlit/streamlit
-Project-URL: Bug Tracker, https://github.com/streamlit/streamlit/issues
-Project-URL: Release Notes, https://docs.streamlit.io/develop/quick-reference/changelog
-Project-URL: Community, https://discuss.streamlit.io/
+Name: altair
+Version: 6.2.2
+Summary: Vega-Altair: A declarative statistical visualization library for Python.
+Project-URL: Documentation, https://altair-viz.github.io
+Project-URL: Source, https://github.com/vega/altair
+Author: Vega-Altair Contributors
+License: Copyright (c) 2015-2025, Vega-Altair Developers
+        All rights reserved.
+        
+        Redistribution and use in source and binary forms, with or without
+        modification, are permitted provided that the following conditions are met:
+        
+        * Redistributions of source code must retain the above copyright notice, this
+          list of conditions and the following disclaimer.
+        
+        * Redistributions in binary form must reproduce the above copyright notice,
+          this list of conditions and the following disclaimer in the documentation
+          and/or other materials provided with the distribution.
+        
+        * Neither the name of vega-altair nor the names of its
+          contributors may be used to endorse or promote products derived from
+          this software without specific prior written permission.
+        
+        THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+        AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+        IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+        DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+        FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+        DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+        SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+        CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+        OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+        OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+        
+License-File: LICENSE
+Keywords: declarative,interactive,json,statistics,vega-lite,visualization
 Classifier: Development Status :: 5 - Production/Stable
 Classifier: Environment :: Console
-Classifier: Environment :: Web Environment
-Classifier: Intended Audience :: Developers
 Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: BSD License
+Classifier: Natural Language :: English
 Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
 Classifier: Programming Language :: Python :: 3.13
 Classifier: Programming Language :: Python :: 3.14
-Classifier: Topic :: Database :: Front-Ends
-Classifier: Topic :: Office/Business :: Financial :: Spreadsheet
-Classifier: Topic :: Scientific/Engineering :: Information Analysis
-Classifier: Topic :: Scientific/Engineering :: Visualization
-Classifier: Topic :: Software Development :: Libraries :: Application Frameworks
-Classifier: Topic :: Software Development :: Widget Sets
+Classifier: Typing :: Typed
 Requires-Python: >=3.10
-Description-Content-Type: text/markdown
-Requires-Dist: altair!=5.4.0,!=5.4.1,<7,>=5.0.0
-Requires-Dist: click<9,>=7.0
-Requires-Dist: numpy<3,>=1.23
-Requires-Dist: packaging>=20
-Requires-Dist: pandas<4,>=1.4.0
-Requires-Dist: pillow<13,>=7.1.0
-Requires-Dist: pydeck<1,>=0.8.0b4
-Requires-Dist: protobuf<8,>=5.26.1
-Requires-Dist: pyarrow!=25.0.0,<26,>=7.0
-Requires-Dist: requests<3,>=2.27
-Requires-Dist: toml<2,>=0.10.1
-Requires-Dist: typing-extensions<5,>=4.10.0
-Requires-Dist: starlette<2,>=0.46.0
-Requires-Dist: uvicorn<1,>=0.30.0
-Requires-Dist: httptools<1,>=0.6.3
-Requires-Dist: anyio<5,>=4.0.0
-Requires-Dist: python-multipart<1,>=0.0.10
-Requires-Dist: websockets<18,>=12.0.0
-Requires-Dist: itsdangerous<3,>=2.1.2
-Requires-Dist: watchdog<7,>=2.1.5; platform_system != "Darwin"
-Provides-Extra: snowflake
-Requires-Dist: snowflake-snowpark-python[modin]>=1.17.0; extra == "snowflake"
-Requires-Dist: snowflake-connector-python>=3.3.0; extra == "snowflake"
-Provides-Extra: pdf
-Requires-Dist: streamlit-pdf>=2.1.0; extra == "pdf"
-Provides-Extra: auth
-Requires-Dist: Authlib>=1.3.2; extra == "auth"
-Requires-Dist: httpx>=0.24.1; extra == "auth"
-Provides-Extra: charts
-Requires-Dist: matplotlib>=3.0.0; extra == "charts"
-Requires-Dist: graphviz>=0.19.0; extra == "charts"
-Requires-Dist: plotly>=4.0.0; extra == "charts"
-Requires-Dist: orjson>=3.5.0; extra == "charts"
-Provides-Extra: sql
-Requires-Dist: SQLAlchemy>=2.0.0; extra == "sql"
-Provides-Extra: performance
-Requires-Dist: orjson>=3.5.0; extra == "performance"
-Requires-Dist: uvloop>=0.15.2; (sys_platform != "win32" and sys_platform != "cygwin" and platform_python_implementation != "PyPy") and extra == "performance"
+Requires-Dist: jinja2
+Requires-Dist: jsonschema>=3.0
+Requires-Dist: narwhals>=2.4.0
+Requires-Dist: packaging
+Requires-Dist: typing-extensions>=4.12.0; python_version < '3.15'
 Provides-Extra: all
-Requires-Dist: streamlit[auth,charts,pdf,performance,snowflake,sql]; extra == "all"
-Requires-Dist: rich>=11.0.0; extra == "all"
+Requires-Dist: altair-tiles>=0.3.0; extra == 'all'
+Requires-Dist: anywidget>=0.9.0; extra == 'all'
+Requires-Dist: numpy; extra == 'all'
+Requires-Dist: pandas>=1.1.3; extra == 'all'
+Requires-Dist: pyarrow>=11; extra == 'all'
+Requires-Dist: vegafusion>=2.0.3; extra == 'all'
+Requires-Dist: vl-convert-python>=1.9.0; extra == 'all'
+Provides-Extra: dev
+Requires-Dist: duckdb>=1.0; extra == 'dev'
+Requires-Dist: geopandas>=0.14.3; extra == 'dev'
+Requires-Dist: hatch>=1.13.0; extra == 'dev'
+Requires-Dist: ipykernel; extra == 'dev'
+Requires-Dist: ipython; extra == 'dev'
+Requires-Dist: mistune; extra == 'dev'
+Requires-Dist: mypy; extra == 'dev'
+Requires-Dist: pandas-stubs<2.3.3; (python_version < '3.11') and extra == 'dev'
+Requires-Dist: pandas-stubs>=3.0.3.260530; (python_version >= '3.11') and extra == 'dev'
+Requires-Dist: pandas>=1.1.3; extra == 'dev'
+Requires-Dist: polars>=0.20.3; extra == 'dev'
+Requires-Dist: pyarrow-stubs; extra == 'dev'
+Requires-Dist: pytest; extra == 'dev'
+Requires-Dist: pytest-cov; extra == 'dev'
+Requires-Dist: pytest-xdist[psutil]~=3.5; extra == 'dev'
+Requires-Dist: ruff>=0.9.5; extra == 'dev'
+Requires-Dist: taskipy>=1.14.1; extra == 'dev'
+Requires-Dist: tomli>=2.2.1; extra == 'dev'
+Requires-Dist: ty; extra == 'dev'
+Requires-Dist: types-jsonschema; extra == 'dev'
+Requires-Dist: types-setuptools; extra == 'dev'
+Provides-Extra: doc
+Requires-Dist: docutils; extra == 'doc'
+Requires-Dist: jinja2; extra == 'doc'
+Requires-Dist: myst-parser; extra == 'doc'
+Requires-Dist: numpydoc; extra == 'doc'
+Requires-Dist: pillow; extra == 'doc'
+Requires-Dist: pydata-sphinx-theme>=0.14.1; extra == 'doc'
+Requires-Dist: scipy; extra == 'doc'
+Requires-Dist: scipy-stubs; (python_version >= '3.10') and extra == 'doc'
+Requires-Dist: sphinx; extra == 'doc'
+Requires-Dist: sphinx-autobuild; extra == 'doc'
+Requires-Dist: sphinx-copybutton; extra == 'doc'
+Requires-Dist: sphinx-design; extra == 'doc'
+Requires-Dist: sphinxext-altair; extra == 'doc'
+Provides-Extra: save
+Requires-Dist: vl-convert-python>=1.9.0; extra == 'save'
+Description-Content-Type: text/markdown
 
-<br>
+# Vega-Altair <a href="https://altair-viz.github.io/"><img align="right" src="https://altair-viz.github.io/_static/altair-logo-light.png" height="50"></img></a>
 
-<img src="https://user-images.githubusercontent.com/7164864/217935870-c0bc60a3-6fc0-4047-b011-7b4c59488c91.png" alt="Streamlit logo" style="margin-top:50px"></img>
+[![github actions](https://github.com/vega/altair/workflows/build/badge.svg)](https://github.com/vega/altair/actions?query=workflow%3Abuild)
+[![typedlib_mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://www.mypy-lang.org)
+[![JOSS Paper](https://joss.theoj.org/papers/10.21105/joss.01057/status.svg)](https://joss.theoj.org/papers/10.21105/joss.01057)
+[![PyPI - Downloads](https://img.shields.io/pypi/dm/altair)](https://pypi.org/project/altair)
 
-# Welcome to Streamlit 👋
+**Vega-Altair** is a declarative statistical visualization library for Python. With Vega-Altair, you can spend more time understanding your data and its meaning. Vega-Altair's
+API is simple, friendly and consistent and built on top of the powerful
+[Vega-Lite](https://github.com/vega/vega-lite) JSON specification. This elegant
+simplicity produces beautiful and effective visualizations with a minimal amount of code. 
 
-**A faster way to build and share data apps.**
+*Vega-Altair was originally developed by [Jake Vanderplas](https://github.com/jakevdp) and [Brian
+Granger](https://github.com/ellisonbg) in close collaboration with the [UW
+Interactive Data Lab](https://idl.cs.washington.edu/).*
+*The Vega-Altair open source project is not affiliated with Altair Engineering, Inc.*
 
-## What is Streamlit?
+## Documentation
 
-Streamlit lets you transform Python scripts into interactive web apps in minutes, instead of weeks. Build dashboards, generate reports, or create chat apps. Once you’ve created an app, you can use our [Community Cloud platform](https://streamlit.io/cloud) to deploy, manage, and share your app.
+See [Vega-Altair's Documentation Site](https://altair-viz.github.io) as well as the [Tutorial Notebooks](https://github.com/altair-viz/altair_notebooks). You can
+run the notebooks directly in your browser by clicking on one of the following badges:
 
-### Why choose Streamlit?
+[![Binder](https://beta.mybinder.org/badge.svg)](https://beta.mybinder.org/v2/gh/altair-viz/altair_notebooks/master)
+[![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/altair-viz/altair_notebooks/blob/master/notebooks/Index.ipynb)
 
-- **Simple and Pythonic:** Write beautiful, easy-to-read code.
-- **Fast, interactive prototyping:** Let others interact with your data and provide feedback quickly.
-- **Live editing:** See your app update instantly as you edit your script.
-- **Open-source and free:** Join a vibrant community and contribute to Streamlit's future.
+## Example
+
+Here is an example using Vega-Altair to quickly visualize and display a dataset with the native Vega-Lite renderer in the JupyterLab:
+
+```python
+import altair as alt
+
+# load a simple dataset as a pandas DataFrame
+from altair.datasets import data
+cars = data.cars()
+
+alt.Chart(cars).mark_point().encode(
+    x='Horsepower',
+    y='Miles_per_Gallon',
+    color='Origin',
+)
+```
+
+![Vega-Altair Visualization](https://raw.githubusercontent.com/altair-viz/altair/main/images/cars.png)
+
+One of the unique features of Vega-Altair, inherited from Vega-Lite, is a declarative grammar of not just visualization, but _interaction_. 
+With a few modifications to the example above we can create a linked histogram that is filtered based on a selection of the scatter plot.
+
+```python 
+import altair as alt
+from altair.datasets import data
+
+source = data.cars()
+
+brush = alt.selection_interval()
+
+points = alt.Chart(source).mark_point().encode(
+    x='Horsepower',
+    y='Miles_per_Gallon',
+    color=alt.when(brush).then("Origin").otherwise(alt.value("lightgray"))
+).add_params(
+    brush
+)
+
+bars = alt.Chart(source).mark_bar().encode(
+    y='Origin',
+    color='Origin',
+    x='count(Origin)'
+).transform_filter(
+    brush
+)
+
+points & bars
+```
+
+![Vega-Altair Visualization Gif](https://raw.githubusercontent.com/altair-viz/altair/main/images/cars_scatter_bar.gif)
+
+## Features
+
+* Carefully-designed, declarative Python API.
+* Auto-generated internal Python API that guarantees visualizations are type-checked and
+  in full conformance with the [Vega-Lite](https://github.com/vega/vega-lite)
+  specification.
+* Display visualizations in JupyterLab, Jupyter Notebook, Visual Studio Code, on GitHub and
+  [nbviewer](https://nbviewer.jupyter.org/), and many more.
+* Export visualizations to various formats such as PNG/SVG images, stand-alone HTML pages and the
+[Online Vega-Lite Editor](https://vega.github.io/editor/#/).
+* Serialize visualizations as JSON files.
 
 ## Installation
 
-Open a terminal and run:
-
+Vega-Altair can be installed with:
 ```bash
-$ pip install streamlit
-$ streamlit hello
+pip install altair
 ```
 
-If this opens our sweet _Streamlit Hello_ app in your browser, you're all set! If not, head over to [our docs](https://docs.streamlit.io/get-started) for specific installs.
-
-The app features a bunch of examples of what you can do with Streamlit. Jump to the [quickstart](#quickstart) section to understand how that all works.
-
-<img src="https://user-images.githubusercontent.com/7164864/217936487-1017784e-68ec-4e0d-a7f6-6b97525ddf88.gif" alt="Streamlit Hello" width=500 href="none"></img>
-
-## Quickstart
-
-### A little example
-
-Create a new file named `streamlit_app.py` in your project directory with the following code:
-```python
-import streamlit as st
-
-x = st.slider("Select a value")
-st.write(x, "squared is", x * x)
+If you are using the conda package manager, the equivalent is:
+```bash
+conda install altair -c conda-forge
 ```
 
-Now run it to open the app!
+For full installation instructions, please see [the documentation](https://altair-viz.github.io/getting_started/installation.html).
+
+## Getting Help
+
+If you have a question that is not addressed in the documentation, 
+you can post it on [StackOverflow](https://stackoverflow.com/questions/tagged/altair) using the `altair` tag.
+For bugs and feature requests, please open a [Github Issue](https://github.com/vega/altair/issues).
+
+## Development
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![pytest](https://img.shields.io/badge/logo-pytest-blue?logo=pytest&labelColor=5c5c5c&label=%20)](https://github.com/pytest-dev/pytest)
+
+For information on how to contribute your developments back to the Vega-Altair repository, see
+[`CONTRIBUTING.md`](https://github.com/vega/altair/blob/main/CONTRIBUTING.md)
+
+## Citing Vega-Altair
+
+[![JOSS Paper](https://joss.theoj.org/papers/10.21105/joss.01057/status.svg)](https://joss.theoj.org/papers/10.21105/joss.01057)
+
+If you use Vega-Altair in academic work, please consider citing https://joss.theoj.org/papers/10.21105/joss.01057 as
+
+```bib
+@article{VanderPlas2018,
+    doi = {10.21105/joss.01057},
+    url = {https://doi.org/10.21105/joss.01057},
+    year = {2018},
+    publisher = {The Open Journal},
+    volume = {3},
+    number = {32},
+    pages = {1057},
+    author = {Jacob VanderPlas and Brian Granger and Jeffrey Heer and Dominik Moritz and Kanit Wongsuphasawat and Arvind Satyanarayan and Eitan Lees and Ilia Timofeev and Ben Welsh and Scott Sievert},
+    title = {Altair: Interactive Statistical Visualizations for Python},
+    journal = {Journal of Open Source Software}
+}
 ```
-$ streamlit run streamlit_app.py
+Please additionally consider citing the [Vega-Lite](https://vega.github.io/vega-lite/) project, which Vega-Altair is based on: https://dl.acm.org/doi/10.1109/TVCG.2016.2599030
+
+```bib
+@article{Satyanarayan2017,
+    author={Satyanarayan, Arvind and Moritz, Dominik and Wongsuphasawat, Kanit and Heer, Jeffrey},
+    title={Vega-Lite: A Grammar of Interactive Graphics},
+    journal={IEEE transactions on visualization and computer graphics},
+    year={2017},
+    volume={23},
+    number={1},
+    pages={341-350},
+    publisher={IEEE}
+} 
 ```
-
-<img src="https://user-images.githubusercontent.com/7164864/215172915-cf087c56-e7ae-449a-83a4-b5fa0328d954.gif" width=300 alt="Little example"></img>
-
-### Give me more!
-
-Streamlit comes in with [a ton of additional powerful elements](https://docs.streamlit.io/develop/api-reference) to spice up your data apps and delight your viewers. Some examples:
-
-<table border="0">
-  <tr>
-    <td>
-      <a target="_blank" href="https://docs.streamlit.io/develop/api-reference/widgets">
-        <img src="https://user-images.githubusercontent.com/7164864/217936099-12c16f8c-7fe4-44b1-889a-1ac9ee6a1b44.png" style="max-height:150px; width:auto; display:block;">
-      </a>
-    </td>
-    <td>
-      <a target="_blank" href="https://docs.streamlit.io/develop/api-reference/data/st.dataframe">
-        <img src="https://user-images.githubusercontent.com/7164864/215110064-5eb4e294-8f30-4933-9563-0275230e52b5.gif" style="max-height:150px; width:auto; display:block;">
-      </a>
-    </td>
-    <td>
-      <a target="_blank" href="https://docs.streamlit.io/develop/api-reference/charts">
-        <img src="https://user-images.githubusercontent.com/7164864/215174472-bca8a0d7-cf4b-4268-9c3b-8c03dad50bcd.gif" style="max-height:150px; width:auto; display:block;">
-      </a>
-    </td>
-    <td>
-      <a target="_blank" href="https://docs.streamlit.io/develop/api-reference/layout">
-        <img src="https://user-images.githubusercontent.com/7164864/217936149-a35c35be-0d96-4c63-8c6a-1c4b52aa8f60.png" style="max-height:150px; width:auto; display:block;">
-      </a>
-    </td>
-    <td>
-      <a target="_blank" href="https://docs.streamlit.io/develop/concepts/multipage-apps">
-        <img src="https://user-images.githubusercontent.com/7164864/215173883-eae0de69-7c1d-4d78-97d0-3bc1ab865e5b.gif" style="max-height:150px; width:auto; display:block;">
-      </a>
-    </td>
-    <td>
-      <a target="_blank" href="https://streamlit.io/gallery">
-        <img src="https://user-images.githubusercontent.com/7164864/215109229-6ae9111f-e5c1-4f0b-b3a2-87a79268ccc9.gif" style="max-height:150px; width:auto; display:block;">
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td>Input widgets</td>
-    <td>Dataframes</td>
-    <td>Charts</td>
-    <td>Layout</td>
-    <td>Multi-page apps</td>
-    <td>Fun</td>
-  </tr>
-</table>
-
-
-Our vibrant creators community also extends Streamlit capabilities using  🧩 [Streamlit Components](https://streamlit.io/components).
-
-## Get inspired
-
-There's so much you can build with Streamlit:
-- 🤖  [LLMs & chatbot apps](https://streamlit.io/gallery?category=llms)
-- 🧬  [Science & technology apps](https://streamlit.io/gallery?category=science-technology)
-- 💬  [NLP & language apps](https://streamlit.io/gallery?category=nlp-language)
-- 🏦  [Finance & business apps](https://streamlit.io/gallery?category=finance-business)
-- 🗺  [Geography & society apps](https://streamlit.io/gallery?category=geography-society)
-- and more!
-
-**Check out [our gallery!](https://streamlit.io/gallery)** 🎈
-
-## Community Cloud
-
-Deploy, manage and share your apps for free using our [Community Cloud](https://streamlit.io/cloud)! Sign-up [here](https://share.streamlit.io/signup). <br><br>
-<img src="https://user-images.githubusercontent.com/7164864/214965336-64500db3-0d79-4a20-8052-2dda883902d2.gif" width="400"></img>
-
-## Resources
-
-- Explore our [docs](https://docs.streamlit.io) to learn how Streamlit works.
-- Ask questions and get help in our [community forum](https://discuss.streamlit.io).
-- Read our [blog](https://blog.streamlit.io) for tips from developers and creators.
-- Extend Streamlit's capabilities by installing or creating your own [Streamlit Components](https://streamlit.io/components).
-- Help others find and play with your app by using the Streamlit GitHub badge in your repository:
-```markdown
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](URL_TO_YOUR_APP)
-```
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/streamlit/roadmap)
-
-## Contribute
-
-🎉 Thanks for your interest in helping improve Streamlit! 🎉
-
-We have paused accepting pull requests from outside the Streamlit maintainer team. You can still
-make a valuable contribution by [reporting bugs](https://github.com/streamlit/streamlit/issues/new?template=bug_report.yml),
-[requesting features](https://github.com/streamlit/streamlit/issues/new?template=feature_request.yml),
-[improving or upvoting existing issues](https://github.com/streamlit/streamlit/issues?q=is%3Aissue%20state%3Aopen%20sort%3Areactions-%2B1-desc),
-[commenting on open specs](https://github.com/streamlit/streamlit/issues?q=state%3Aopen%20label%3Achange%3Aspec), creating
-[custom components](https://docs.streamlit.io/develop/concepts/custom-components/components-v2),
-and contributing to [streamlit-extras](https://github.com/arnaudmiribel/streamlit-extras).
-
-Read our [contribution guide](https://github.com/streamlit/streamlit/blob/develop/CONTRIBUTING.md)
-for details.
-
-## License
-
-Streamlit is completely free and open-source and licensed under the [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) license.
